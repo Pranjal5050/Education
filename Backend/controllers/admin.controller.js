@@ -5,20 +5,12 @@ const jwt = require("jsonwebtoken");
 // Create the initial admin account
 const createInitialAdmin = async (req, res) => {
   try {
-    const { name, email, password, setupKey } = req.body;
+    const { name, email, password, } = req.body;
 
-    if (!name || !email || !password || !setupKey) {
+    if (!name || !email || !password) {
       return res.status(400).json({
         success: false,
         message: "All fields are required.",
-      });
-    }
-
-    if (!process.env.ADMIN_SETUP_KEY ||
-        setupKey !== process.env.ADMIN_SETUP_KEY) {
-      return res.status(403).json({
-        success: false,
-        message: "Invalid setup key.",
       });
     }
 

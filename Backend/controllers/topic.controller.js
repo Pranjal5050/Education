@@ -54,7 +54,8 @@ const createTopic = async (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: "Failed to create topic.",
+      message: error.message,
+      error: error
     });
   }
 };
@@ -108,8 +109,61 @@ const getTopicBySlug = async (req, res) => {
   }
 };
 
+// Get chapters and topics by subject
+const getTopicsBySubject = async (req, res) => {
+  try {
+    const { subjectName } = req.params;
+
+    const topics = await Topic.find({
+      subject: { $regex: `^${subjectName}$`, $options: "i" },
+      isPublished: true,
+    }).sort({ chapter: 1, title: 1 });
+
+    const chaptersMap = {};
+
+    topics.forEach((topic) => {
+      if (!chaptersMap[topic.chapter]) {
+        chaptersMap[topic.chapter] = [];
+      }
+
+      chaptersMap[topic.chapter].push({
+        _id: topic._id,
+        title: topic.title,
+        slug: topic.slug,
+        description: topic.description,
+        videoUrl: topic.videoUrl,
+        sheetUrl: topic.sheetUrl,
+      });
+    });
+
+    const chapters = Object.keys(chaptersMap).map(
+      (chapterName, index) => ({
+        id: index + 1,
+        title: chapterName,
+        topics: chaptersMap[chapterName],
+      })
+    );
+
+    return res.status(200).json({
+      success: true,
+      subject: subjectName,
+      totalChapters: chapters.length,
+      chapters,
+    });
+
+  } catch (error) {
+    console.error("Get topics by subject error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch chapters and topics.",
+    });
+  }
+};
+
 module.exports = {
   createTopic,
   getAllTopics,
   getTopicBySlug,
+  getTopicsBySubject,
 };

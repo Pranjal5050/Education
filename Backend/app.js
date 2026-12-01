@@ -28,6 +28,10 @@ const topicRoutes = require("./routes/topic.routes");
 const adminRoutes = require("./routes/admin.route");
 const userRoutes = require("./routes/user.route");
 
+const uploadRoutes = require("./routes/upload.routes");
+
+app.use("/api/upload", uploadRoutes);
+
 app.use("/api/auth", userRoutes);
 app.use("/api/topics", topicRoutes);
 app.use("/api/admin", adminRoutes);

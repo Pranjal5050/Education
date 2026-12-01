@@ -12,6 +12,8 @@ import SubjectDetails from "./pages/SubjectDetails";
 import TopicDetails from "./pages/TopicDetails";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function HomePage() {
   return (
@@ -35,6 +37,8 @@ function App() {
         <Route path="/login" element={<Login/>} />
         <Route path="/subjects/:subjectName" element={<SubjectDetails />} />
         <Route path="/topics/:topicName" element={<TopicDetails />} />
+        <Route path="/admin/login" element={<AdminLogin/>}/>
+        <Route path="/admindashboard" element={<AdminDashboard/>}/>
       </Routes>
   );
 }
