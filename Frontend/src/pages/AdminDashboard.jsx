@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import API from "../api/api";
+import { useNavigate } from "react-router-dom";
 import {
   Users,
   FileText,
@@ -13,6 +14,21 @@ import {
 } from "lucide-react";
 
 const AdminDashboard = () => {
+  const navigate = useNavigate();
+
+  const checkhandler = ()=>{
+    const token = localStorage.getItem("adminToken");
+    if(!token){
+      navigate("/admin/login");
+    }
+  }
+  useEffect(()=>{
+    checkhandler();
+  }, []);
+
+
+
+
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
 
@@ -279,8 +295,8 @@ useEffect(() => {
 
   // Logout
   const handleLogout = () => {
-    // Later connect your logout API here
-    console.log("Admin logout");
+    localStorage.removeItem("adminToken");
+    navigate("/admin/login");
   };
 
   return (
@@ -312,7 +328,7 @@ useEffect(() => {
           {/* Right */}
           <button
             onClick={handleLogout}
-            className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+            className="group cursor-pointer flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
           >
             <LogOut
               size={17}

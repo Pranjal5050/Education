@@ -35,12 +35,9 @@ const AdminLogin = () => {
         }
       );
 
-      console.log(res.data);
-      localStorage.setItem("admin", res.data.token)
+      localStorage.setItem("adminToken", res.data.token)
       navigate("/admindashboard");
-      
     } catch (error) {
-      console.log(error);
       toast.error(
         error.response?.data?.message || "Email & password incorrect"
       );
@@ -182,7 +179,7 @@ const AdminLogin = () => {
               {/* Mobile Brand */}
               <div className="mb-7 flex items-center justify-between lg:hidden">
                 <img
-                  src="/logo.png"
+                  src="/images/logo.jpeg"
                   alt="Xis"
                   className="h-11 w-auto"
                 />

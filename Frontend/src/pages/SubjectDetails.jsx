@@ -1,12 +1,25 @@
-
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { subjectsData } from "../data/subjectsData";
 import API from "../api/api";
+import { useNavigate } from "react-router-dom";
 
 export default function SubjectDetails() {
+  const navigate = useNavigate();
+
+  const handleCheck = ()=>{
+    const token = localStorage.getItem("token");
+    if(!token){
+      navigate("/login");
+    }
+  }
+  useEffect(()=>{
+    handleCheck();
+  }, []);
+
+
   const { subjectName } = useParams();
 
   const [expandedChapter, setExpandedChapter] = useState(null);

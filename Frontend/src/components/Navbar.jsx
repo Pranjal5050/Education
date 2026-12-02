@@ -23,9 +23,9 @@ export default function Navbar() {
       <nav className="mx-auto flex min-h-[62px] max-w-[1200px] items-center justify-between px-5 sm:px-8 lg:px-10">
 
         <Link
-  to="/"
-  className="shrink-0 flex items-center"
->
+          to="/"
+          className="shrink-0 flex items-center"
+        >
   <img
     src="/images/logo.jpeg"
     alt="Logo"
